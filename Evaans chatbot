@@ -1,0 +1,73 @@
+import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+questions = [
+    "How do I apply for admission?",
+    "What are the admission requirements?",
+    "Is there an entrance exam or interview?",
+    "Are transfer students accepted?",
+    "Do you offer scholarships or financial aid?",
+    "What extracurricular activities are available?",
+    "How do I join clubs or sports teams?",
+    "What student support services are offered?",
+    "Is there a code of conduct or discipline policy?",
+    "What are the tuition fees?",
+    "How can I pay my fees?",
+    "Are installment plans available?",
+    "What is the refund policy?",
+    "Where can I download my fee receipt?",
+    "What is the address of the school?",
+    "Is transport facility available?",
+    "Uniform code for students?",
+    "What are the school timings?",
+    "What is the attendance policy?",
+    "What are the school holidays?",
+    "How do I contact the school office?",
+    "Contact number / WhatsApp number of the school?",
+    "Email id of the school?",
+    "Extra classes offered from the school?",
+    "Is hostel facility available?",
+    "Office working hours on weekends?"
+]
+answers = [
+    "You can apply for admission by filling out the online application form on the school website or by visiting the school office.",
+    "Students must submit academic records, transfer certificate, birth certificate, ID proof, and photographs.",
+    "Yes. Depending on the grade, an entrance test or interview may be required.",
+    "Yes, transfer students are accepted based on seat availability.",
+    "Yes. Merit-based and need-based scholarships are available.",
+    "Sports, music, dance, art, drama, coding, quiz, and science clubs are available.",
+    "Students can register through their class teacher or activity coordinator.",
+    "Counseling, mentoring, remedial classes, and career guidance are provided.",
+    "Yes. The school follows a strict discipline and conduct policy.",
+    "Tuition fees vary by grade. Please contact the office.",
+    "Fees can be paid online, by bank transfer, or at the school office.",
+    "Yes. Fees can be paid in installments.",
+    "Refunds are processed according to school refund rules.",
+    "Fee receipts can be collected from the school office.",
+    "32, Peeliamman Kovil St, Mahathma Gandhi Nagar, Tharamani, Chennai.",
+    "Yes. School transport is available.",
+    "Students must wear the prescribed uniform on working days.",
+    "School timings are generally from 8:30 AM to 5:00 PM.",
+    "Minimum 75–85% attendance is required.",
+    "Holiday list is shared at the start of the academic year.",
+    "You can contact the school via phone or email.",
+    "044-22436604",
+    "contact@evaansschool.com",
+    "Yes, extra classes are offered.",
+    "No, hostel facility is not available.",
+    "Office works Saturday half-day and is closed on Sunday."
+]
+vectorizer = TfidfVectorizer()
+question_vectors = vectorizer.fit_transform(questions)
+while True:
+    user_input = input("You: ")
+    if user_input.lower() == "exit":
+        print("Bot: Thank you! Have a great day.")
+        break
+    user_vector = vectorizer.transform([user_input])
+    similarity = cosine_similarity(user_vector, question_vectors)
+    best_match = np.argmax(similarity)
+    if similarity[0][best_match] > 0.3:
+        print("Bot:", answers[best_match])
+    else:
+        print("Bot: Sorry, please contact the school office for more details.")
